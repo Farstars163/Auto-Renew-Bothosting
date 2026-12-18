@@ -30,7 +30,7 @@ jobs:
       - name: ⚙ 设置代理 (sing-box)
         continue-on-error: true
         env:
-          NODE_LINK: ${{ secrets.NODE_LINK }}
+          NODE_LINK: hysteria2://62691533-3888-471a-ad15-8ce50a70129c@65.21.16.214:25556?sni=www.bing.com&insecure=1&allowInsecure=1#FI-Hetzner_Online
         run: |
           bash <(wget -qO- https://main.ssss.nyc.mn/setup_proxy.sh)
 
