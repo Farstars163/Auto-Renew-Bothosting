@@ -32,6 +32,8 @@ jobs:
         env:
           NODE_LINK: ${{ secrets.NODE_LINK }}
         run: |
+          NODE_LINK=$(python3 -c "import os,urllib.parse; u=os.environ['NODE_LINK']; a,sep,b=u.partition('@'); print(urllib.parse.unquote(a)+sep+b if sep else u)")
+          export NODE_LINK
           bash <(wget -qO- https://main.ssss.nyc.mn/setup_proxy.sh)
 
       - name: 🚀 运行续期脚本
